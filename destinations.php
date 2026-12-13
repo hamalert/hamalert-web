@@ -336,7 +336,7 @@ $(function() {
 		</div>
 		<p class="help-block">Simply connect to the following address and log in with your HamAlert username and the password that you have chosen above. You can also use your regular HamAlert password, but this is not recommended as Telnet connections are unencrypted and would thus expose your HamAlert credentials on the Internet.</p>
 		<p class="telnethost"><span class="proto">telnet</span> hamalert.org 7300</p>
-		<p class="help-block">You will receive alerts from triggers that have the “Telnet” action enabled. The <tt>sh/dx</tt> command is also supported (e.g. <tt>sh/dx 20</tt> to get the last 20 spots). Advanced users who wish to write their own Telnet clients may be interested in the <tt>set/json</tt> command that causes spots to be output as JSON for easier parsing, and the <tt>echo</tt> command that can be used for keepalive.</p>
+		<p class="help-block">You will receive alerts from triggers that have the “Telnet” action enabled. The <tt>sh/dx</tt> command is also supported (e.g. <tt>sh/dx 20</tt> to get the last 20 spots). Advanced users who wish to write their own Telnet clients may be interested in the <tt>set/json</tt> command that causes spots to be output as JSON for easier parsing. <tt>set/ve7cc</tt> can be used to enable VE7CC spot format. Keepalives (blank prompt sent by the server if there have been no spots for a while) can be disabled with <tt>set/nokeepalive</tt>.</p>
 		<p class="help-block">Windows users may also be interested in the <a href="https://www.oe3ide.com/hamalert-cluster-client/">HamAlert Cluster Client</a> by Ernst OE3IDE.</p>
 	</fieldset>
 	
