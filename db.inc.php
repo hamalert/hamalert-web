@@ -45,13 +45,18 @@ function error_handler($errno, $errstr, $errfile, $errline) {
 set_exception_handler('exception_handler');
 set_error_handler('error_handler', E_ALL & ~E_NOTICE & ~E_WARNING);
 
-$mongoClient = new MongoDB\Client($config['mongodb_uri'], [], [
+// Bound how long a worker can block in the driver. Defaults are 30s, 10s, and 5 minutes.
+$mongoClient = new MongoDB\Client($config['mongodb_uri'], [
+	'serverSelectionTimeoutMS' => 5000,
+	'connectTimeoutMS' => 3000,
+	'socketTimeoutMS' => 10000,
+], [
 	'typeMap' => [
 		'root' => 'array',
 		'document' => 'array',
 		'array' => 'array',
 	],
-	]);
+]);
 
 $db = $mongoClient->hamalert;
 
